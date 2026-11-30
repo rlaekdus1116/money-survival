@@ -408,7 +408,7 @@ function ModeSelect({onPick,room,onChangeRoom}){
   const [showPw,setShowPw]=useState(false);
   const [pw,setPw]=useState("");
   const [shake,setShake]=useState(false);
-  const ADMIN_PW="6912955d52b4fd17e1fef953665590ebc2cc0da5719d014c1c6648fb1f581cbb"; /* 교사 암호는 원문 대신 SHA-256 해시로만 저장 (소스 보기로 암호를 알 수 없게) */
+  const ADMIN_PW="2d1f799b851f4be6520ad1e6384ed7d341eaf9a4a5ff0ed8b48b7a28c46208e2"; /* 교사 암호는 원문 대신 SHA-256 해시로만 저장 (소스 보기로 암호를 알 수 없게) */
   const tryAdmin=async()=>{
     if(await sha256(pw)===ADMIN_PW){onPick("admin");}
     else{setShake(true);setPw("");setTimeout(()=>setShake(false),500);}
