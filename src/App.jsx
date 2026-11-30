@@ -403,13 +403,14 @@ const SectionLabel=({children})=><div style={{fontFamily:"'Black Han Sans'",colo
 const Badge=({children,color=C.gold})=><span style={{border:`1px solid ${color}`,color,borderRadius:20,padding:"2px 8px",fontSize:11,fontWeight:700}}>{children}</span>;
 const Empty=({children})=><div style={{background:C.panel,border:`1px dashed ${C.line}`,borderRadius:14,padding:24,textAlign:"center",color:C.sub,marginTop:8}}>{children}</div>;
 
+async function sha256(v){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(v).trim()));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
 function ModeSelect({onPick,room,onChangeRoom}){
   const [showPw,setShowPw]=useState(false);
   const [pw,setPw]=useState("");
   const [shake,setShake]=useState(false);
-  const ADMIN_PW="4859";
-  const tryAdmin=()=>{
-    if(pw===ADMIN_PW){onPick("admin");}
+  const ADMIN_PW="6912955d52b4fd17e1fef953665590ebc2cc0da5719d014c1c6648fb1f581cbb"; /* 교사 암호는 원문 대신 SHA-256 해시로만 저장 (소스 보기로 암호를 알 수 없게) */
+  const tryAdmin=async()=>{
+    if(await sha256(pw)===ADMIN_PW){onPick("admin");}
     else{setShake(true);setPw("");setTimeout(()=>setShake(false),500);}
   };
   return(
